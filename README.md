@@ -50,27 +50,33 @@ InkCoach solves this by running **100% offline**. Grammar checking, readability 
 
 ## Architecture
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                    Electron (Desktop Shell)                   │
-│                                                               │
-│   React Frontend ◄──── IPC (preload.js) ────► Python Backend │
-│   TipTap Editor         contextBridge          LanguageTool   │
-│   Lucide Icons          ipcMain/ipcRenderer    textstat       │
-│   CSS Design System     JSON over stdin/stdout  Ollama/Qwen   │
-│                                                 SQLite        │
-│                                                 reportlab     │
-│                                                 python-docx   │
-└─────────────────────────────────────────────────────────────┘
-```
+<p align="center">
+  <img width="1024" height="559" alt="image" src="https://github.com/user-attachments/assets/ea6b0ec7-0d16-4841-bf20-8bdc0ebccfc5" />
+</p>
 
-### Data Flow
+InkCoach runs as a three-layer desktop application. The **React frontend** handles the UI — rich text editing, formatting toolbar, and the AI assistant panel. The **Electron shell** sits in the middle, routing messages between React and Python through a secure IPC bridge. The **Python backend** does the heavy lifting — grammar checking via LanguageTool, AI rewriting via a local Ollama model, document storage in SQLite, and export to PDF/DOCX. All communication happens over stdin/stdout JSON. No network calls. No cloud.
 
-```
-User types → 450ms debounce → Python LanguageTool → grammar matches → suggestion cards
-User clicks "Formal" → IPC → Python → Ollama HTTP stream → tokens → live output
-User pauses typing → 1.5s auto-save → Python → SQLite
-```
+<br>
+
+## How It Works
+
+### Grammar Checking
+
+<p align="center">
+  <img width="1024" height="559" alt="image" src="https://github.com/user-attachments/assets/24ac3a43-5970-40c8-abf6-edbcac2359fc" />
+
+</p>
+
+As you type, the editor waits for a 450ms pause, then sends your text to LanguageTool — a rule-based grammar engine with 1000+ English rules running locally. Matches come back with character offsets marking where each error starts and ends. The editor draws wavy underlines at those positions, and the assistant panel renders each match as a card with clickable fix buttons. One click replaces the error directly in the editor.
+
+### AI Rewriting
+
+<p align="center">
+  <img width="1024" height="559" alt="image" src="https://github.com/user-attachments/assets/d2266405-83af-45ce-aae8-fa0855d8c7e6" />
+</p>
+
+Select any text and choose a rewriting style — Clearer, Formal, Casual, or Persuasive. The request travels through Electron IPC to a local Qwen2.5 1.5B model running via Ollama. Tokens stream back word by word through the same pipeline, appearing live in the output panel. The entire process runs on your CPU. No GPU required. No data sent anywhere.
+
 
 ### Key Technical Decisions
 
@@ -250,7 +256,7 @@ Every 1.5 seconds of typing pause triggers an auto-save to SQLite. Version snaps
 
 <br>
 
-## Roadmap
+## Future Improvements
 
 - [ ] Keyboard shortcuts (Ctrl+S, Ctrl+B, Ctrl+I)
 - [ ] Error toast notifications
