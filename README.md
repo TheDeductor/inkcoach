@@ -2,7 +2,6 @@
 
 **Privacy-first offline writing assistant with AI-powered rewriting, real-time grammar checking, and rich text editing.**
 
-> Grammarly-level writing feedback, running entirely on your laptop. No cloud. No subscription. No data leaves your machine.
 
 <br>
 
@@ -36,7 +35,7 @@ InkCoach solves this by running **100% offline**. Grammar checking, readability 
 - Rewrite selected text in four styles: Clearer, Formal, Casual, Persuasive
 - Generate new text from a prompt
 - Streaming output — text appears word by word as the AI generates
-- Runs locally via Ollama with Qwen2.5 1.5B (1GB model, no GPU required)
+- Runs locally via Ollama with **Qwen2.5 1.5B** (1GB model, no GPU required)
 - Context-aware prompts engineered to avoid preambles and generic outputs
 
 ### Desktop App
